@@ -62,9 +62,9 @@ def settle(payers,recievers):
         payers[i][1] -= amount
         recievers[j][1] -= amount
 
-        if payers[i][1] == Decimal("0.00000001"):
+        if payers[i][1] <= Decimal("0.00000001"):
             i += 1
-        if receiver[j][1] == Decimal("0.00000001"):
+        if recievers[j][1] <= Decimal("0.00000001"):
             j += 1
 
     return settlements
